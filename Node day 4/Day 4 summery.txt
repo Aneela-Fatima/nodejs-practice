@@ -1,0 +1,17 @@
+Day 4 Cheat Sheet: Express & Middleware
+1. What is Express?
+A minimal, flexible routing wrapper around Node's raw HTTP module.
+
+It abstracts away streams, buffers, and manual URL parsing so you can focus on building features.
+
+2. The Power of Middleware
+Functions that execute in a sequential chain after the request is received, but before the final route handler runs.
+
+Must always either call next() to pass the request forward, or send a response (res.send(), res.json()) to short-circuit and end the cycle.
+
+Used for parsing bodies (express.json()), logging, security guards (authentication), and error handling.
+
+3. Dynamic Route Parameters
+Placeholders defined with a colon (e.g., /api/products/:productId).
+
+Express extracts these values and makes them accessible via req.params as strings.

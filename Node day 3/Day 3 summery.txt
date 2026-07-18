@@ -1,0 +1,15 @@
+Day 3 Cheat Sheet: Networking & Raw Servers
+1. The HTTP Lifecycle
+Request: Plain text sent from a Client containing a Method (GET, POST, etc.), a URL Path (e.g., /api/user), and Headers.
+
+Response: Plain text sent back by the Server containing a Status Code (200, 201, 404, 500), Headers (like Content-Type), and a Body (usually HTML or JSON stringified).
+
+2. Streams & Buffers
+Stream: The physical hose routing incoming data. Data is divided into tiny packets called Chunks.
+
+Buffer: The temporary physical bucket in your computer's RAM. It holds raw binary bytes (rendered as hexadecimal strings like 7b for {) until the transmission is finished.
+
+.toString(): Translates the raw memory buffer back into a standard string format.
+
+3. Outbound Clients
+Node.js is not just a server; it can use fetch to act as an outbound client to request data from external APIs.

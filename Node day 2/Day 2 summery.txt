@@ -1,0 +1,25 @@
+Day 2 Cheat Sheet: The Heartbeat & Flow
+1. The Event Loop
+The Single Thread: Node has only one main thread to execute JavaScript. It never blocks this thread on slow operations like file reading or network requests.
+
+The Background Workers: Node hands slow tasks to C++ threads inside libuv. When the task is done, the result is placed in a queue.
+
+The Loop: The Event Loop constantly runs in a circle, checking if there are completed tasks in the queues to bring back to the main JavaScript thread.
+
+2. The Asynchronous Queues
+Inside Node.js, there is a strict class system for what gets executed first:
+
+Synchronous Code: Runs immediately. It is the absolute highest priority.
+
+process.nextTick(): The Ultimate VIP. Executes the millisecond the synchronous code finishes, before any other async task.
+
+Microtask Queue (Promises): Standard VIPs. Houses native JavaScript Promises (.then / await callbacks). Must be fully emptied before moving on.
+
+Macrotask Queue (Timers & I/O): Standard citizens. Houses setTimeout, setInterval, and file system or network callbacks.
+
+3. Events & Event Emitters
+Node.js is inherently event-driven.
+
+EventEmitter allows you to build systems based on publishing and subscribing (Pub/Sub).
+
+You use on('event-name', callback) to listen, and emit('event-name', data) to broadcast.

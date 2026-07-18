@@ -1,0 +1,20 @@
+Day 1 Cheat Sheet: 
+The Core Concepts
+1. Browser JS vs. Node.jsThe Browser: 
+A safe sandbox. JavaScript runs inside Google Chrome, giving you access to the DOM (document) and popups (alert).
+It cannot touch the operating system or hard drive.
+Node.js: A runtime environment. Ryan Dahl took Chrome's V8 engine and wrapped it in C++. This stripped away browser APIs and replaced them with system-level access. T
+he top-level global object is global instead of window.2. 
+Blocking (Sync) vs. Non-Blocking (Async)
+When you read or write files using callbacks (like fs.writeFile), Node delegates the heavy lifting to the operating system/C++ background threads (via libuv).
+This allows Node to execute the rest of your file first, and handle the file operation only when it's done. This is why you saw step 2 print before step 3!3.
+Module Systems: 
+CommonJS vs. ES Modules
+These are the two dialects Node uses to share code between 
+files:
+FeatureCommonJS (CJS)ES Modules (ESM)Syntaxconst module = require('./file')import { item } from './file.js'
+Exportingmodule.exports = { ... }export const ...ActivationDefault in Node.jsNeeds "type": "module" in package.json
+ExtensionsOptional when importingStrictly required (must write .js)
+4. Built-In Core Modulesfs (File System): Allows you to read, write, and delete real files.path: 
+Safely joins file paths so your app runs perfectly on Windows (\), Mac (/), and Linux (/).os: Gives you access to the server's raw hardware (RAM, platform, CPU cores). 
+Your machine is running a 4-core Windows x64 CPU with ~8 GB RAM.

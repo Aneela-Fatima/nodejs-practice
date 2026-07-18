@@ -1,0 +1,15 @@
+Day 5 Cheat Sheet: MVC & Global Architecture
+1. Separation of Concerns (MVC)
+Router: The traffic cop. It maps URL endpoints to specific brains (routes/).
+
+Controller: The brain. It contains the core business logic, manipulates data, and speaks to the client (controllers/).
+
+Model: The data guard. It defines the structure of the database (coming soon!).
+
+2. Scalable Modular Routing
+By using express.Router(), we can build isolated route files and mount them cleanly in index.js under distinct prefixes like /api/products or /api/users.
+
+3. Global Error Handling
+Express error-handling middleware must take 4 arguments: (err, req, res, next).
+
+It must sit at the very bottom of your pipeline to act as a catch-all safety net.
